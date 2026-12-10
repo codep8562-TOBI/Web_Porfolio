@@ -3,532 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>EDGAR B. TAMAYO // PERSONNEL DOSSIER</title>
-    <style>
-        /* --- Military Tactical Color Variables --- */
-        :root {
-            --bg-dark: #141712;
-            --card-bg: #1e231b;
-            --olive-drab: #4b5320;
-            --olive-light: #6b7630;
-            --tactical-gold: #c5a059;
-            --text-main: #e2e6df;
-            --text-muted: #9ba395;
-            --border-tactical: #384132;
-        }
+    <title>Document</title>
 
-        /* --- Global Reset --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    <!-- style -->
+     
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            /* Subtle tactical grid background */
-            background-image: 
-                linear-gradient(rgba(75, 83, 32, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(75, 83, 32, 0.08) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-
-        /* --- Monospace Tactical Font Utility --- */
-        .mono {
-            font-family: 'Courier New', Courier, monospace;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* --- Top Command Header --- */
-        header {
-            background-color: #0e100c;
-            border-bottom: 3px solid var(--olive-drab);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-        }
-
-        .nav-container {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .brand-block {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--tactical-gold);
-        }
-
-        .status-bar {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background-color: #4caf50;
-            border-radius: 50%;
-            margin-right: 5px;
-            box-shadow: 0 0 6px #4caf50;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-left: 18px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 5px 10px;
-            border: 1px solid transparent;
-            transition: all 0.25s ease;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: var(--tactical-gold);
-            border: 1px solid var(--olive-drab);
-            background-color: rgba(75, 83, 32, 0.25);
-        }
-
-        /* --- Main Dossier Container --- */
-        main {
-            max-width: 920px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* --- Tactical Section Panels --- */
-        .dossier-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-tactical);
-            border-left: 5px solid var(--olive-drab);
-            padding: 30px;
-            margin-bottom: 30px;
-            position: relative;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            transform: translateY(15px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .dossier-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-tactical);
-            padding-bottom: 10px;
-            margin-bottom: 22px;
-        }
-
-        h2 {
-            color: var(--tactical-gold);
-            font-size: 1.35rem;
-        }
-
-        .section-code {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            background: #141712;
-            padding: 3px 8px;
-            border: 1px solid var(--border-tactical);
-        }
-
-        /* --- About / Personnel Profile --- */
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .photo-frame {
-            position: relative;
-            padding: 6px;
-            border: 2px solid var(--olive-drab);
-            background-color: #141712;
-            flex-shrink: 0;
-        }
-
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            display: block;
-            filter: contrast(1.05);
-        }
-
-        .id-badge {
-            background-color: var(--olive-drab);
-            color: #ffffff;
-            text-align: center;
-            font-size: 0.7rem;
-            padding: 3px 0;
-            margin-top: 5px;
-            font-weight: bold;
-        }
-
-        .about-text h3 {
-            font-size: 1.65rem;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .rank-dept {
-            color: var(--tactical-gold);
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-        }
-
-        .bio-text {
-            color: var(--text-main);
-            font-size: 1rem;
-        }
-
-        /* --- Skills / Capabilities --- */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
-
-        .skill-box {
-            background-color: #141712;
-            border: 1px solid var(--border-tactical);
-            padding: 15px;
-        }
-
-        .skill-top {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 600;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
-        .skill-level {
-            color: var(--tactical-gold);
-            font-size: 0.8rem;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background-color: #2b3227;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: var(--olive-light);
-            width: 0%;
-            transition: width 1.2s ease-in-out;
-        }
-
-        /* --- Goals / Mission Objectives --- */
-        .objectives-list {
-            list-style: none;
-        }
-
-        .objectives-list li {
-            background-color: #141712;
-            border: 1px solid var(--border-tactical);
-            padding: 14px 18px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .obj-tag {
-            background-color: var(--olive-drab);
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 4px 8px;
-            flex-shrink: 0;
-        }
-
-        /* --- Action Button --- */
-        .tactical-btn {
-            display: inline-block;
-            margin-top: 15px;
-            background-color: var(--olive-drab);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 12px 24px;
-            font-weight: 700;
-            border: 1px solid var(--tactical-gold);
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .tactical-btn:hover {
-            background-color: var(--olive-light);
-            transform: translateY(-2px);
-        }
-
-        /* --- Footer & Back to Top --- */
-        footer {
-            text-align: center;
-            padding: 25px 20px;
-            background-color: #0e100c;
-            border-top: 2px solid var(--border-tactical);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        #backToTop {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background-color: var(--olive-drab);
-            color: var(--tactical-gold);
-            border: 1px solid var(--tactical-gold);
-            width: 44px;
-            height: 44px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            display: none;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        }
-
-        #backToTop:hover {
-            background-color: var(--olive-light);
-        }
-
-        /* --- Mobile Responsive --- */
-        @media (max-width: 650px) {
-            .about-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .nav-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            nav a {
-                margin: 0 6px;
-            }
-        }
-    </style>
 </head>
 <body>
+    
+    <h1>Edgar B Tamayo</h1>
+    <p2>Administrative Officer</p2>
+    <br>
+    <br>
+    <p3>IT Department</p3>
+    <br>
+    <br>
+    <small>I am a government employee</small>
+    <br>
+    <br>
+    <small>I am learning HRML and CSS</small>
+    <br>
+    <br>
+    <small>I want to build my own portfolio website</small>
+    <br>
+    <br>
 
-    <!-- Top Command Bar -->
-    <header>
-        <div class="nav-container">
-            <div class="brand-block">
-                <div class="logo mono">EDGAR B. TAMAYO</div>
-                <div class="status-bar mono">
-                    <span class="status-dot"></span>STATUS: ACTIVE // <span id="liveClock">00:00:00</span>
-                </div>
-            </div>
-            <nav class="mono">
-                <a href="#about" class="nav-link active">01. PROFILE</a>
-                <a href="#skills" class="nav-link">02. SKILLS</a>
-                <a href="#goals" class="nav-link">03. OBJECTIVES</a>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Section 1: About Me -->
-        <section id="about" class="dossier-card visible">
-            <div class="section-header">
-                <h2 class="mono">// PERSONNEL PROFILE</h2>
-                <span class="section-code mono">SEC-01</span>
-            </div>
-            <div class="about-content">
-                <div class="photo-frame">
-                    <img src="images (2).jpg" alt="Edgar B. Tamayo" class="profile-img">
-                    <div class="id-badge mono">ID: GOV-IT-01</div>
-                </div>
-                <div class="about-text">
-                    <h3>Edgar B. Tamayo</h3>
-                    <p class="rank-dept mono">ADMINISTRATIVE OFFICER // IT DEPARTMENT</p>
-                    <p class="bio-text">
-                        Dedicated government personnel currently executing training in front-end web development (HTML, CSS, and JavaScript). Focused on building reliable digital tools and deploying a formal personal portfolio.
-                    </p>
-                </div>
-            </div>
-        </section>
+    <h1 style="color:green"><b>My Skills</b></h1>
+    
+    <small>Microsoft Word</small>
+    <br>
+    <br>
+    <small>Microsoft Excel</small>
+    <br>
+    <br>
+    <small>Basic Computer Knowledge</small>
+    <br>
+    <br>
 
-        <!-- Section 2: Skills -->
-        <section id="skills" class="dossier-card">
-            <div class="section-header">
-                <h2 class="mono">// OPERATIONAL CAPABILITIES</h2>
-                <span class="section-code mono">SEC-02</span>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-box">
-                    <div class="skill-top">
-                        <span>Microsoft Word</span>
-                        <span class="skill-level mono">PROFICIENT</span>
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" data-width="90%"></div>
-                    </div>
-                </div>
 
-                <div class="skill-box">
-                    <div class="skill-top">
-                        <span>Microsoft Excel</span>
-                        <span class="skill-level mono">PROFICIENT</span>
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" data-width="85%"></div>
-                    </div>
-                </div>
+    <h1 style="color:maroon"><b>My Life Goals</b></h1>
+    
+    <p>To learn web development.</p>
+    
+        <p style="text-align: right;">To improve my career skills.</p>
+    
+    <p>To build my own portfolio website.</p>
+<br>
 
-                <div class="skill-box">
-                    <div class="skill-top">
-                        <span>Basic Computer Knowledge</span>
-                        <span class="skill-level mono">OPERATIONAL</span>
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" data-width="85%"></div>
-                    </div>
-                </div>
 
-                <div class="skill-box">
-                    <div class="skill-top">
-                        <span>HTML5 &amp; CSS3</span>
-                        <span class="skill-level mono">IN TRAINING</span>
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" data-width="65%"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<h1 style="color:blue; text-align:center;"> Welcome to My Portfolio</h1>
+<p>This is a sample paragraph how text alignment works is CSS. We can control how text looks using simple CSS properties</p>
 
-        <!-- Section 3: Goals -->
-        <section id="goals" class="dossier-card">
-            <div class="section-header">
-                <h2 class="mono">// MISSION OBJECTIVES</h2>
-                <span class="section-code mono">SEC-03</span>
-            </div>
-            <ul class="objectives-list">
-                <li>
-                    <span class="obj-tag mono">OBJ-01</span>
-                    <span>Master web development fundamentals to become a capable web developer.</span>
-                </li>
-                <li>
-                    <span class="obj-tag mono">OBJ-02</span>
-                    <span>Continuously upgrade administrative and IT career competencies.</span>
-                </li>
-                <li>
-                    <span class="obj-tag mono">OBJ-03</span>
-                    <span>Architect, build, and deploy a complete personal portfolio website.</span>
-                </li>
-            </ul>
-            <a href="Activity1.html" class="tactical-btn mono">ACCESS ACTIVITY 1 FILE &raquo;</a>
-        </section>
-    </main>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" title="Return to Top">&#9650;</button>
 
-    <!-- Footer -->
-    <footer class="mono">
-        <p>&copy; <span id="year"></span> EDGAR B. TAMAYO // IT DEPARTMENT. ALL RIGHTS RESERVED.</p>
-    </footer>
-
-    <!-- JavaScript -->
-    <script>
-        // 1. Set Current Year
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // 2. Live Tactical Clock (24-Hour Military Time)
-        function updateMilitaryClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('liveClock').textContent = `${hours}:${minutes}:${seconds} HRS`;
-        }
-        setInterval(updateMilitaryClock, 1000);
-        updateMilitaryClock();
-
-        // 3. Scroll-Spy & Back-to-Top Button
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const backToTopBtn = document.getElementById('backToTop');
-
-        window.addEventListener('scroll', () => {
-            let currentSection = '';
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 130;
-                if (window.scrollY >= sectionTop) {
-                    currentSection = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${currentSection}`) {
-                    link.classList.add('active');
-                }
-            });
-
-            backToTopBtn.style.display = window.scrollY > 250 ? 'block' : 'none';
-        });
-
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // 4. Reveal Cards & Animate Skill Bars on Scroll
-        const progressBars = document.querySelectorAll('.progress-fill');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-
-                    // Trigger skill bar animation when skills section appears
-                    if (entry.target.id === 'skills') {
-                        progressBars.forEach(bar => {
-                            bar.style.width = bar.getAttribute('data-width');
-                        });
-                    }
-                }
-            });
-        }, { threshold: 0.2 });
-
-        sections.forEach(section => observer.observe(section));
-    </script>
 
 </body>
 </html>
